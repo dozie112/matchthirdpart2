@@ -1,0 +1,19 @@
+name: Node Basic build
+on : push
+jobs : 
+    build-node:
+        name : Build Node
+        runs-on : ubuntu-latest
+        container : node:20
+        steps:
+            - run : node --version
+              name: Check Node Version
+            - run : npm --version
+              name: Check npm Version
+            - uses : actions/checkout@v2
+              name: Checkout code
+            - run : npm install
+              name: install NPM package
+            - run : node app.js
+              name: run application
+
